@@ -1,1 +1,419 @@
 
+<!DOCTYPE html>
+<html lang="th" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — PromptPay Calculator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --ink:    #1a1a1a;
+    --muted:  #4a4a4a;
+    --faint:  #7a7a7a;
+    --rule:   #c8b89a;
+    --accent: #8b1a1a;
+    --bg:     #faf8f4;
+    --paper:  #fffef9;
+    --serif:  'Libre Baskerville', Georgia, serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--serif); background:var(--bg); color:var(--ink); line-height:1.75; }
+
+  /* ── Language Bar ── */
+  .lang-bar {
+    background: var(--ink);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  .lang-btn {
+    padding: 10px 32px;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #aaa;
+    background: var(--ink);
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: white;
+  }
+  .lang-btn:hover:not(.active) { background: #333; color: white; }
+
+  /* ── Running Head ── */
+  .running-head {
+    border-bottom: 1px solid var(--rule);
+    padding: 9px 40px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    background: var(--paper);
+  }
+
+  /* ── Page ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+    background: var(--paper);
+    min-height: 100vh;
+  }
+
+  /* ── Title Block ── */
+  .title-block {
+    text-align: center;
+    border-top: 2.5px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
+    padding: 28px 0 22px;
+    margin-bottom: 36px;
+  }
+  .title-block .series {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 10px;
+  }
+  .title-block h1 { font-size:24px; font-weight:700; line-height:1.3; margin-bottom:6px; }
+  .title-block .subtitle { font-size:13px; font-style:italic; color:var(--muted); margin-bottom:14px; }
+  .thin-rule { width:60px; height:1px; background:var(--rule); margin:14px auto; }
+  .title-block .meta { font-size:11px; color:var(--faint); letter-spacing:0.05em; }
+
+  /* ── Intro ── */
+  .intro {
+    font-size:13.5px; line-height:1.85; color:var(--muted);
+    border-left:3px solid var(--rule); padding-left:18px;
+    margin-bottom:36px; font-style:italic;
+  }
+
+  /* ── Section ── */
+  .section { margin-bottom:30px; }
+  .section-head {
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:12px; padding-bottom:6px;
+    border-bottom:1px solid var(--rule);
+  }
+  .section-num {
+    font-size:10px; font-weight:700;
+    letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--accent); min-width:28px;
+  }
+  .section-head h2 { font-size:14.5px; font-weight:700; letter-spacing:0.02em; }
+
+  p { font-size:13.5px; line-height:1.85; margin-bottom:12px; text-align:justify; }
+
+  ul { margin:10px 0 14px 0; padding-left:0; list-style:none; }
+  ul li {
+    font-size:13.5px; line-height:1.8; padding:3px 0 3px 22px;
+    position:relative; text-align:justify;
+  }
+  ul li::before { content:'—'; position:absolute; left:0; color:var(--faint); }
+
+  .notice {
+    border:1px solid var(--rule); background:#fdf9f0;
+    padding:14px 18px; margin:14px 0;
+    font-size:13px; line-height:1.8; color:var(--muted);
+  }
+  .notice strong {
+    color:var(--accent); font-size:10px;
+    letter-spacing:0.12em; text-transform:uppercase;
+    display:block; margin-bottom:6px;
+  }
+
+  .contact {
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding:16px 0; margin-top:14px; text-align:center;
+    font-size:13px; color:var(--muted);
+  }
+  .contact a { color:var(--accent); text-decoration:none; }
+
+  .page-footer {
+    margin-top:56px; padding-top:14px;
+    border-top:2px solid var(--ink);
+    display:flex; justify-content:space-between;
+    font-size:10px; color:var(--faint);
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+
+  /* ── Language content toggle ── */
+  [data-lang] { display:none; }
+  .lang-th [data-lang="th"],
+  .lang-en [data-lang="en"] { display:block; }
+  .lang-th [data-lang="th"].inline-el,
+  .lang-en [data-lang="en"].inline-el { display:inline; }
+</style>
+</head>
+<body class="lang-th" id="body-root">
+
+<!-- Language Switch -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('th')" id="btn-th">ภาษาไทย</button>
+  <button class="lang-btn" onclick="setLang('en')" id="btn-en">English</button>
+</div>
+
+<!-- Running Head -->
+<div class="running-head">
+  <span data-lang="th">นโยบายความเป็นส่วนตัว</span>
+  <span data-lang="en">Privacy Policy</span>
+  <span>PromptPay Calculator &nbsp;·&nbsp; นาย บูรพา จอมสุรโยธิน</span>
+</div>
+
+<div class="page">
+
+  <!-- Title Block -->
+  <div class="title-block">
+    <div class="series" data-lang="th">นโยบายความเป็นส่วนตัว</div>
+    <div class="series" data-lang="en">Privacy Policy</div>
+    <h1>PromptPay Calculator</h1>
+    <div class="subtitle" data-lang="th">เครื่องคิดเงิน QR พร้อมเพย์สำหรับผู้ประกอบการ</div>
+    <div class="subtitle" data-lang="en">QR Payment Calculator for Merchants</div>
+    <div class="thin-rule"></div>
+    <div class="meta">
+      นาย บูรพา จอมสุรโยธิน &nbsp;·&nbsp;
+      sovereign.co.th@gmail.com &nbsp;·&nbsp;
+      <span data-lang="th">อัปเดตล่าสุด: 23 มิถุนายน 2569</span>
+      <span data-lang="en">Last Updated: June 23, 2026</span>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <p class="intro" data-lang="th">
+    นโยบายฉบับนี้อธิบายถึงวิธีที่แอปพลิเคชัน PromptPay Calculator
+    จัดการข้อมูลของผู้ใช้งาน การใช้งานแอปพลิเคชันถือว่าคุณยอมรับ
+    นโยบายที่ระบุไว้ดังต่อไปนี้
+  </p>
+  <p class="intro" data-lang="en">
+    This Privacy Policy describes how the PromptPay Calculator application
+    handles user information. By using the application, you agree to the
+    practices described herein.
+  </p>
+
+  <!-- § 1 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 1</span>
+      <h2 data-lang="th">ภาพรวมและหลักการสำคัญ</h2>
+      <h2 data-lang="en">Overview and Core Principles</h2>
+    </div>
+    <p data-lang="th">
+      PromptPay Calculator เป็นแอปพลิเคชันสาธารณูปโภคที่ทำงานบนอุปกรณ์ของผู้ใช้เท่านั้น
+      การประมวลผลทั้งหมด รวมถึงการสร้าง QR Code และการคำนวณจำนวนเงิน
+      ดำเนินการภายในอุปกรณ์โดยตรงโดยไม่มีการส่งข้อมูลออกสู่ภายนอก
+    </p>
+    <p data-lang="en">
+      PromptPay Calculator is a local-only utility application. All operations,
+      including QR code generation and arithmetic calculation, are performed
+      entirely on the user's device without transmitting any data externally.
+    </p>
+    <div class="notice">
+      <strong data-lang="th">หลักการสำคัญ</strong>
+      <strong data-lang="en">Key Principle</strong>
+      <span data-lang="th">แอปพลิเคชันนี้ไม่มีการเก็บรวบรวม จัดเก็บ หรือส่งข้อมูลส่วนบุคคลใด ๆ
+      ไปยังเซิร์ฟเวอร์ภายนอก ข้อมูลทั้งหมดที่คุณป้อนจะอยู่บนอุปกรณ์ของคุณตลอดเวลา</span>
+      <span data-lang="en">This application does not collect, store, or transmit any personal
+      data to external servers. All data entered remains on your device at all times.</span>
+    </div>
+  </div>
+
+  <!-- § 2 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 2</span>
+      <h2 data-lang="th">ข้อมูลที่แอปพลิเคชันไม่เก็บรวบรวม</h2>
+      <h2 data-lang="en">Information We Do Not Collect</h2>
+    </div>
+    <p data-lang="th">แอปพลิเคชันไม่มีการเก็บรวบรวมหรือประมวลผลข้อมูลประเภทดังต่อไปนี้:</p>
+    <p data-lang="en">The application does not collect or process any of the following:</p>
+    <ul data-lang="th">
+      <li>ข้อมูลระบุตัวตน เช่น ชื่อ ที่อยู่ หรืออีเมล</li>
+      <li>ข้อมูลบัญชีการเงินหรือรหัสผ่านธนาคาร</li>
+      <li>ข้อมูลธุรกรรมหรือประวัติการชำระเงิน</li>
+      <li>ข้อมูลตำแหน่งที่ตั้งทางภูมิศาสตร์หรือ GPS</li>
+      <li>ตัวระบุอุปกรณ์ เช่น IMEI หรือ Advertising ID</li>
+      <li>ข้อมูลสถิติการใช้งานหรือรายงานข้อผิดพลาด</li>
+      <li>ข้อมูลรายชื่อผู้ติดต่อ กล้อง หรือไมโครโฟน</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Personal identification information (name, address, email)</li>
+      <li>Financial account information or banking credentials</li>
+      <li>Payment transaction data or history</li>
+      <li>Geographic location or GPS data</li>
+      <li>Device identifiers such as IMEI or Advertising ID</li>
+      <li>Usage analytics or crash reports</li>
+      <li>Contacts, camera, or microphone data</li>
+    </ul>
+  </div>
+
+  <!-- § 3 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 3</span>
+      <h2 data-lang="th">การทำงานของแอปพลิเคชัน</h2>
+      <h2 data-lang="en">How the Application Works</h2>
+    </div>
+    <p data-lang="th">แอปพลิเคชันทำงานในลักษณะออฟไลน์อย่างสมบูรณ์ โดยแต่ละฟังก์ชันดำเนินการดังนี้:</p>
+    <p data-lang="en">The application operates in a fully offline manner. Each function works as follows:</p>
+    <ul data-lang="th">
+      <li><strong>การป้อนหมายเลขพร้อมเพย์ —</strong> ข้อมูลถูกใช้เพื่อสร้าง QR Code บนอุปกรณ์เท่านั้น ไม่ส่งไปยังเซิร์ฟเวอร์ใด ๆ</li>
+      <li><strong>การสร้าง QR Code —</strong> สร้างโดยใช้อัลกอริทึมมาตรฐาน EMVCo พร้อมเพย์ ตามข้อกำหนดของธนาคารแห่งประเทศไทย</li>
+      <li><strong>เครื่องคิดเลข —</strong> การคำนวณทั้งหมดดำเนินการบนอุปกรณ์ของคุณโดยตรง</li>
+      <li><strong>บันทึกรายการ —</strong> จัดเก็บไว้บนอุปกรณ์เท่านั้น ผู้พัฒนาไม่สามารถเข้าถึงได้</li>
+    </ul>
+    <ul data-lang="en">
+      <li><strong>PromptPay ID Input —</strong> Used solely to generate a QR code on-device; never transmitted externally.</li>
+      <li><strong>QR Code Generation —</strong> Generated locally using the EMVCo PromptPay standard as specified by the Bank of Thailand.</li>
+      <li><strong>Calculator —</strong> All arithmetic is performed locally on your device.</li>
+      <li><strong>Transaction Records —</strong> Stored on-device only; inaccessible to the developer or any third party.</li>
+    </ul>
+  </div>
+
+  <!-- § 4 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 4</span>
+      <h2 data-lang="th">การใช้งานอินเทอร์เน็ต</h2>
+      <h2 data-lang="en">Internet Access</h2>
+    </div>
+    <p data-lang="th">
+      แอปพลิเคชันไม่จำเป็นต้องใช้การเชื่อมต่ออินเทอร์เน็ตในการทำงาน
+      ไม่มีการส่งคำขอเครือข่าย และแอปพลิเคชันไม่ได้เชื่อมต่อกับเซิร์ฟเวอร์ภายนอก
+      API หรือบริการจากบุคคลที่สามแต่อย่างใด
+    </p>
+    <p data-lang="en">
+      The application does not require an internet connection to function.
+      No network requests are made during normal operation, and the application
+      does not connect to any external servers, APIs, or third-party services.
+    </p>
+  </div>
+
+  <!-- § 5 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 5</span>
+      <h2 data-lang="th">ความปลอดภัยของข้อมูล</h2>
+      <h2 data-lang="en">Data Security</h2>
+    </div>
+    <p data-lang="th">
+      เนื่องจากแอปพลิเคชันไม่มีการเก็บรวบรวมหรือส่งข้อมูลส่วนบุคคล
+      ความเสี่ยงของการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาตจึงลดลงโดยธรรมชาติ
+      เราแนะนำให้คุณรักษาความปลอดภัยของอุปกรณ์ด้วยการตั้งรหัสล็อกหน้าจอ
+      และอัปเดตระบบปฏิบัติการให้เป็นปัจจุบัน
+    </p>
+    <p data-lang="en">
+      Since the application does not collect or transmit personal data,
+      the risk of unauthorized access is inherently minimized. We recommend
+      maintaining device security through screen locks and keeping the
+      operating system up to date.
+    </p>
+  </div>
+
+  <!-- § 6 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 6</span>
+      <h2 data-lang="th">การคุ้มครองเด็ก</h2>
+      <h2 data-lang="en">Children's Privacy</h2>
+    </div>
+    <p data-lang="th">
+      แอปพลิเคชันนี้ไม่ได้มุ่งเป้าหมายไปที่เด็กอายุต่ำกว่า 13 ปี
+      และไม่มีการเก็บรวบรวมข้อมูลจากเด็กโดยเจตนา
+    </p>
+    <p data-lang="en">
+      This application is not directed at children under the age of 13
+      and does not knowingly collect information from children.
+    </p>
+  </div>
+
+  <!-- § 7 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 7</span>
+      <h2 data-lang="th">บริการจากบุคคลที่สาม</h2>
+      <h2 data-lang="en">Third-Party Services</h2>
+    </div>
+    <p data-lang="th">
+      แอปพลิเคชันไม่มีการรวม SDK จากบุคคลที่สาม เครื่องมือวิเคราะห์
+      หรือเครือข่ายโฆษณาใด ๆ <strong>Google Play Store</strong>
+      ทำหน้าที่เผยแพร่แอปพลิเคชันเท่านั้น
+      โดยนโยบายความเป็นส่วนตัวของ Google มีผลบังคับใช้แยกต่างหาก
+    </p>
+    <p data-lang="en">
+      The application does not integrate any third-party SDKs, analytics tools,
+      or advertising networks. <strong>Google Play Store</strong> is involved
+      solely in distribution; Google's own privacy policy applies separately.
+    </p>
+  </div>
+
+  <!-- § 8 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 8</span>
+      <h2 data-lang="th">การเปลี่ยนแปลงนโยบาย</h2>
+      <h2 data-lang="en">Changes to This Policy</h2>
+    </div>
+    <p data-lang="th">
+      ผู้พัฒนาขอสงวนสิทธิ์ในการปรับปรุงนโยบายนี้ได้ตลอดเวลา
+      การเปลี่ยนแปลงใด ๆ จะสะท้อนโดยการอัปเดตวันที่ในส่วนหัวของเอกสาร
+      การใช้งานแอปพลิเคชันต่อไปถือว่าคุณยอมรับนโยบายที่ปรับปรุงแล้ว
+    </p>
+    <p data-lang="en">
+      The developer reserves the right to update this policy at any time.
+      Changes will be reflected by updating the date in the document header.
+      Continued use of the application constitutes acceptance of the revised policy.
+    </p>
+  </div>
+
+  <!-- § 9 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">§ 9</span>
+      <h2 data-lang="th">ข้อมูลติดต่อ</h2>
+      <h2 data-lang="en">Contact Information</h2>
+    </div>
+    <p data-lang="th">หากคุณมีคำถามหรือข้อกังวลเกี่ยวกับนโยบายนี้ กรุณาติดต่อ:</p>
+    <p data-lang="en">For questions or concerns regarding this policy, please contact:</p>
+    <div class="contact">
+      <strong>นาย บูรพา จอมสุรโยธิน &nbsp;·&nbsp; Mr. Burapha Chomsurayodhin</strong><br>
+      <a href="mailto:sovereign.co.th@gmail.com">sovereign.co.th@gmail.com</a>
+      <br><small style="color:#aaa;font-size:11px;margin-top:4px;display:block;">
+        <span data-lang="th">ตอบกลับภายใน 5 วันทำการ</span>
+        <span data-lang="en">We aim to respond within 5 business days.</span>
+      </small>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    <span>© 2569 นาย บูรพา จอมสุรโยธิน</span>
+    <span>PromptPay Calculator</span>
+  </div>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('body-root').className = 'lang-' + lang;
+    document.getElementById('btn-th').className = 'lang-btn' + (lang === 'th' ? ' active' : '');
+    document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+    document.getElementById('html-root').lang = lang;
+  }
+
+  // Auto-detect browser language
+  const browserLang = navigator.language || navigator.userLanguage;
+  if (browserLang && !browserLang.startsWith('th')) {
+    setLang('en');
+  }
+</script>
+
+</body>
+</html>
